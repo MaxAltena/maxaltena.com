@@ -49,9 +49,11 @@ Environment variables. Nothing here is secret and nothing varies by environment.
 
 ## Dev server
 
+`wt dev` starts the dev server for the current checkout. Each worktree gets its own URL, `https://<branch>.maxaltena.localhost`, so more than one branch can run at the same time. The main checkout uses https://maxaltena.localhost.
+
 `bun run dev` runs `astro dev` through [portless](https://portless.sh), so the site is at https://maxaltena.localhost instead of on a port that shifts whenever something else is listening on 4321.
 
-One thing to know. Astro 7 daemonises its dev server when it detects an AI agent started it, and portless then sees the command exit and drops the route. An agent should start it with `ASTRO_DEV_BACKGROUND=1` to keep it in the foreground. `bunx astro dev stop` kills a stray daemon. `bun run dev:port` is plain `astro dev` for when the proxy is in the way.
+One thing to know. Astro 7 daemonises its dev server when it detects an AI agent started it, and portless then sees the command exit and drops the route. `ASTRO_DEV_BACKGROUND=1` keeps it in the foreground. `wt.config.yml` sets it, so `wt dev` works for an agent. An agent that uses `bun run dev` must set it. `bunx astro dev stop` kills a stray daemon. `bun run dev:port` is plain `astro dev` for when the proxy is in the way.
 
 ## Conventions
 
