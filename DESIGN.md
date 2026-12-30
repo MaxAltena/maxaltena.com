@@ -82,7 +82,7 @@ One column, 36rem wide at most, centred, and vertically centred in the viewport 
 
 ## 7. The portrait and the links
 
-The portrait is 64px and fully round, on a `sunken` ground with a hairline ring. The photo has a transparent background, so it needs a floor, and the ring says where the circle ends on either scheme. It is a photo, not a button, and it links nowhere.
+The portrait is 64px and fully round, with a hairline ring. The photo keeps its own light green background on either scheme, because a cut-out shows a hard edge around the hair. It is a photo, not a button, and it links nowhere.
 
 Inline links in a sentence are underlined in the `line` colour and take the full text colour on hover. They are not coloured.
 
