@@ -2,7 +2,7 @@
 
 What this site is built with. How it should look and behave is in `DESIGN.md`.
 
-TypeScript in strict mode, bun as the package manager, a static build that Vercel deploys from `main`.
+TypeScript in strict mode, bun as the package manager and the runtime, a static build that Vercel deploys from `main`.
 
 ## The stack
 
@@ -56,6 +56,10 @@ Environment variables. Nothing here is secret and nothing varies by environment.
 One thing to know. Astro 7 daemonises its dev server when it detects an AI agent started it, and portless then sees the command exit and drops the route. `ASTRO_DEV_BACKGROUND=1` keeps it in the foreground. `wt.config.yml` sets it, so `wt dev` works for an agent. An agent that uses `bun run dev` must set it. `bunx astro dev stop` kills a stray daemon. `bun run dev:port` is plain `astro dev` for when the proxy is in the way.
 
 ## Conventions
+
+`bunfig.toml` makes `bun run` use bun in place of Node for each script, also for `astro`, oxlint and oxfmt. The `dev` script calls `bunx --bun` because `wt dev` starts the command without `bun run`. Do not change it to `bun --bun`: portless then does not give Astro its port, and the site returns a 502.
+
+TypeScript stays on version 6 until `astro check` supports version 7.
 
 Strict TypeScript via Astro's `strictest` preset.
 
