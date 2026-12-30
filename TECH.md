@@ -37,6 +37,12 @@ Dark mode follows `prefers-color-scheme`. There is no toggle.
 
 The `@vercel/analytics/astro` component in the document head. It sends nothing in development.
 
+## The portrait
+
+The portrait on the page and on the social card is the GitHub avatar. The build gets it, so a visitor sends no request to GitHub and a new avatar shows after the next deploy. If GitHub does not give the avatar, the build stops and the live site does not change.
+
+`src/pages/og.png.ts` puts the avatar on `src/assets/og.png`. The text is already in that image, because the build server does not have the system font.
+
 ## Left out on purpose
 
 A component library. `DESIGN.md` is specific enough that adopting someone else's defaults means fighting them.
@@ -63,7 +69,9 @@ TypeScript stays on version 6 until `astro check` supports version 7.
 
 Strict TypeScript via Astro's `strictest` preset.
 
-oxlint and oxfmt instead of ESLint and Prettier. Both finish in well under a second, so they gate the build: `bun run build` runs `check` first and a tree that does not lint, format or typecheck cannot deploy.
+`bun test` runs the unit tests.
+
+oxlint and oxfmt instead of ESLint and Prettier. Both finish in well under a second, so they gate the build: `bun run build` runs `check` first and a tree that does not lint, format, typecheck or pass its tests cannot deploy.
 
 Commits use Gitmoji plus Conventional Commits, as `<emoji> <type>: <description>`.
 

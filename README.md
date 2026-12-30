@@ -8,9 +8,9 @@ TECH.md         what it is built with
 src/pages/      the page
 src/layouts/    the document shell
 src/components/ the React islands
-src/assets/     the portrait
+src/assets/     the social card without the portrait
 src/styles/     the design tokens, as Tailwind theme variables
-public/         favicons and the social card
+public/         favicons
 ```
 
 ## Working here
@@ -20,7 +20,7 @@ bun install
 wt dev             # https://maxaltena.localhost, or https://<branch>.maxaltena.localhost in a worktree
 bun run dev        # https://maxaltena.localhost, without the wt tool
 bun run dev:port   # plain astro dev on http://localhost:4321
-bun run check      # lint, format, typecheck
+bun run check      # lint, format, typecheck, unit tests
 bun run build      # check, then a static build into dist/
 ```
 

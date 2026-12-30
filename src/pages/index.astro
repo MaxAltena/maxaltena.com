@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets'
-import portrait from '../assets/max.png'
+import { AVATAR_URL } from '../avatar'
 import { Email } from '../components/Email'
 import { LocalTime } from '../components/LocalTime'
 import Base from '../layouts/Base.astro'
@@ -18,7 +18,7 @@ const row = 'flex h-11 items-center gap-3 rounded-control px-2 hover:bg-sunken'
   <main class="mx-auto flex min-h-dvh w-full max-w-[36rem] flex-col justify-center px-6 py-16">
     <header>
       <Image
-        src={portrait}
+        src={AVATAR_URL}
         alt="Max Altena, smiling, in glasses and a dark zip-neck sweater"
         width={128}
         height={128}
