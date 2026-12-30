@@ -17,10 +17,23 @@ public/         favicons and the social card
 
 ```sh
 bun install
-bun run dev        # https://maxaltena.localhost, via portless
+wt dev             # https://maxaltena.localhost, or https://<branch>.maxaltena.localhost in a worktree
+bun run dev        # https://maxaltena.localhost, without the wt tool
 bun run dev:port   # plain astro dev on http://localhost:4321
 bun run check      # lint, format, typecheck
 bun run build      # check, then a static build into dist/
 ```
+
+`wt dev` reads `wt.config.yml` at the root. The file is not in git. A new checkout needs this file:
+
+```yaml
+portlessName: maxaltena
+dev:
+  cmd: [bun, run, dev]
+  env:
+    ASTRO_DEV_BACKGROUND: "1"
+```
+
+`ASTRO_DEV_BACKGROUND` keeps the dev server in the foreground when an agent starts it. See `TECH.md`.
 
 Vercel deploys `main`.

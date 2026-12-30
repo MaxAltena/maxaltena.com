@@ -31,11 +31,14 @@ const row = 'flex h-11 items-center gap-3 rounded-control px-2 hover:bg-sunken'
       </p>
       <h1 class="mt-3 text-display font-semibold">Max Altena</h1>
       <p class="mt-2 max-w-[65ch] text-fg-2">
-        Front-end developer at <a
+        Front-end developer at{' '}
+        <a
           href="https://stijlbreuk.nl"
           class="text-fg underline decoration-line underline-offset-2 hover:decoration-fg"
-          >Stijlbreuk</a
-        >. I build web and mobile interfaces, mostly in TypeScript and React.
+        >
+          Stijlbreuk
+        </a>
+        . I build web and mobile interfaces, mostly in TypeScript and React.
       </p>
     </header>
 
@@ -45,29 +48,27 @@ const row = 'flex h-11 items-center gap-3 rounded-control px-2 hover:bg-sunken'
         <li class="border-b border-line-2">
           <Email client:load user="max" domain="maxaltena.com" className={row} />
         </li>
-        {
-          places.map(({ name, host, path }) => (
-            <li class="border-b border-line-2 last:border-b-0">
-              <a href={`https://${host}${path}`} rel="me" class={row}>
-                <span class="w-20 shrink-0 font-medium">{name}</span>
-                <span class="min-w-0 flex-1 truncate font-mono text-small text-fg-2">
-                  {host}
-                  {path}
-                </span>
-                <span class="font-mono text-small text-fg-3" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            </li>
-          ))
-        }
+        {places.map(({ name, host, path }) => (
+          <li class="border-b border-line-2 last:border-b-0">
+            <a href={`https://${host}${path}`} rel="me" class={row}>
+              <span class="w-20 shrink-0 font-medium">{name}</span>
+              <span class="min-w-0 flex-1 truncate font-mono text-small text-fg-2">
+                {host}
+                {path}
+              </span>
+              <span class="font-mono text-small text-fg-3" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </li>
+        ))}
       </ul>
     </section>
 
-    <footer
-      class="mt-8 border-t border-line pt-4 font-mono text-micro tracking-wider text-fg-3 uppercase"
-    >
-      <a href="https://github.com/MaxAltena/maxaltena.com" class="hover:text-fg-2">Source</a>
+    <footer class="mt-8 border-t border-line pt-4 font-mono text-micro tracking-wider text-fg-3 uppercase">
+      <a href="https://github.com/MaxAltena/maxaltena.com" class="hover:text-fg-2">
+        Source
+      </a>
     </footer>
   </main>
 </Base>
